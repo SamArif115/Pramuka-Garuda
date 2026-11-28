@@ -1,0 +1,345 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil anggota atau pembina Pramuka Garuda beserta status registrasi dan akses admin.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pengguna Firebase Auth."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Nama lengkap anggota atau pembina."
+        },
+        "school": {
+          "type": "string",
+          "description": "Asal sekolah atau pangkalan."
+        },
+        "gudep": {
+          "type": "string",
+          "description": "Nomor atau nama Gugus Depan."
+        },
+        "userLevel": {
+          "type": "string",
+          "enum": [
+            "Siaga",
+            "Penggalang",
+            "Penegak",
+            "Pandega",
+            "Pembina",
+            "Pembina Pendamping"
+          ],
+          "description": "Tingkatan keanggotaan Pramuka."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Nomor HP opsional anggota."
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Foto profil terkompresi dalam format Base64 (opsional)."
+        },
+        "isRegistered": {
+          "type": "boolean",
+          "description": "Menandakan pengguna telah menyelesaikan pendaftaran diri 1 kali."
+        },
+        "adminAccess": {
+          "type": "boolean",
+          "description": "Menandakan akses Dashboard Admin terbuka setelah nonton iklan atau bayar."
+        },
+        "adminAccessExpireDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Tanggal kedaluwarsa akses Dashboard Admin (7 hari setelah menonton Rewarded Ad)."
+        },
+        "adsRemoved": {
+          "type": "boolean",
+          "description": "Menandakan banner iklan telah dihapus via opsi bayar."
+        },
+        "websiteUrl": {
+          "type": "string",
+          "description": "Alamat URL website resmi untuk akses browser komputer/laptop."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp pembuatan dokumen oleh server (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp pembaruan dokumen oleh server (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "school",
+        "gudep",
+        "userLevel",
+        "isRegistered",
+        "adminAccess",
+        "adsRemoved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ManagedAccount": {
+      "title": "ManagedAccount",
+      "description": "Akun anggota atau pembina baru yang ditambahkan oleh Pembina/Admin.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pemilik ruang kerja."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Nama lengkap akun baru."
+        },
+        "school": {
+          "type": "string",
+          "description": "Asal sekolah atau pangkalan."
+        },
+        "gudep": {
+          "type": "string",
+          "description": "Nomor Gugus Depan."
+        },
+        "userLevel": {
+          "type": "string",
+          "enum": [
+            "Siaga",
+            "Penggalang",
+            "Penegak",
+            "Pandega",
+            "Pembina",
+            "Pembina Pendamping"
+          ],
+          "description": "Tingkatan anggota atau pembina."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Nomor HP opsional."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email opsional akun."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembuatan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembaruan."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "school",
+        "gudep",
+        "userLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AnnouncementItem": {
+      "title": "AnnouncementItem",
+      "description": "Item pengumuman untuk slider banner Beranda Utama.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pemilik ruang kerja."
+        },
+        "title": {
+          "type": "string",
+          "description": "Judul pengumuman."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Isi singkat pengumuman."
+        },
+        "badge": {
+          "type": "string",
+          "description": "Label kategori pengumuman."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembuatan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembaruan."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subtitle",
+        "badge",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScoutMaterial": {
+      "title": "ScoutMaterial",
+      "description": "Materi pembelajaran Pramuka.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pemilik ruang kerja."
+        },
+        "title": {
+          "type": "string",
+          "description": "Judul materi Pramuka."
+        },
+        "category": {
+          "type": "string",
+          "description": "Kategori materi (Sandi, Tali-Temali, P3K, Kompas, dll)."
+        },
+        "targetLevel": {
+          "type": "string",
+          "enum": [
+            "Semua",
+            "Siaga",
+            "Penggalang",
+            "Penegak",
+            "Pandega",
+            "Pembina",
+            "Pembina Pendamping"
+          ],
+          "description": "Tingkatan sasaran materi."
+        },
+        "content": {
+          "type": "string",
+          "description": "Isi lengkap materi Pramuka."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembuatan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembaruan."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "targetLevel",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScoutActivity": {
+      "title": "ScoutActivity",
+      "description": "Jadwal kegiatan Pramuka Gugus Depan.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID pemilik ruang kerja."
+        },
+        "title": {
+          "type": "string",
+          "description": "Nama kegiatan Pramuka."
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Label tanggal dan waktu kegiatan."
+        },
+        "location": {
+          "type": "string",
+          "description": "Lokasi pelaksanaan kegiatan."
+        },
+        "targetLevel": {
+          "type": "string",
+          "enum": [
+            "Semua",
+            "Siaga",
+            "Penggalang",
+            "Penegak",
+            "Pandega",
+            "Pembina",
+            "Pembina Pendamping"
+          ],
+          "description": "Tingkatan peserta kegiatan."
+        },
+        "description": {
+          "type": "string",
+          "description": "Deskripsi kegiatan."
+        },
+        "joined": {
+          "type": "boolean",
+          "description": "Status keikutsertaan pengguna pada kegiatan."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembuatan."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp pembaruan."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "dateLabel",
+        "location",
+        "targetLevel",
+        "description",
+        "joined",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Profil pengguna terautentikasi dan status registrasi serta akses admin."
+    },
+    "/users/{userId}/managed_accounts/{accountId}": {
+      "schema": {
+        "$ref": "#/entities/ManagedAccount"
+      },
+      "description": "Daftar akun anggota dan pembina yang dikelola."
+    },
+    "/users/{userId}/announcements/{announcementId}": {
+      "schema": {
+        "$ref": "#/entities/AnnouncementItem"
+      },
+      "description": "Daftar pengumuman slider Beranda Utama."
+    },
+    "/users/{userId}/materials/{materialId}": {
+      "schema": {
+        "$ref": "#/entities/ScoutMaterial"
+      },
+      "description": "Daftar materi Pramuka yang dapat dibaca dan dikelola di Dashboard Admin."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/ScoutActivity"
+      },
+      "description": "Daftar kegiatan Pramuka yang dapat diikuti dan dikelola di Dashboard Admin."
+    }
+  }
+}

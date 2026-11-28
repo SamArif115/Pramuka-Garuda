@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pramuka Garuda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-light: #D8C4B6;
+        --surface-dark: #4E342E;
+        --border-dark: #6D4C41;
+        --text-white: #FFFFFF;
+        --text-soft: #F3EAE4;
+        --accent-green: #0B6E4F;
+        --accent-yellow: #F4D35E;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg-light);
+        color: var(--surface-dark);
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-heading {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      }
+
+      .app-shell {
+        max-width: 680px;
+        margin: 0 auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 84px;
+      }
+
+      .topbar {
+        background: var(--surface-dark);
+        color: var(--text-white);
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 2px solid var(--border-dark);
+      }
+
+      .topbar-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--text-white);
+        margin: 0;
+      }
+
+      .topbar-sub {
+        font-size: 0.78rem;
+        color: var(--accent-yellow);
+        margin-top: 2px;
+      }
+
+      .container {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .dark-card {
+        background: var(--surface-dark);
+        color: var(--text-white);
+        border: 1px solid var(--border-dark);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: 0 4px 14px rgba(78, 52, 46, 0.16);
+      }
+
+      .dark-card h2,
+      .dark-card h3,
+      .dark-card p,
+      .dark-card label,
+      .dark-card td,
+      .dark-card th {
+        color: var(--text-white);
+      }
+
+      .muted-soft {
+        color: var(--text-soft) !important;
+        font-size: 0.9rem;
+      }
+
+      .accent-yellow {
+        color: var(--accent-yellow) !important;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: none;
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: opacity 0.15s ease, transform 0.1s ease;
+        text-decoration: none;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-green {
+        background: var(--accent-green);
+        color: var(--text-white);
+      }
+
+      .btn-yellow {
+        background: var(--accent-yellow);
+        color: var(--surface-dark);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--text-white);
+        border: 1.5px solid var(--accent-yellow);
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .input-group label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--accent-yellow);
+      }
+
+      .scout-input,
+      .scout-select,
+      .scout-textarea {
+        width: 100%;
+        background: var(--surface-dark);
+        color: var(--text-white);
+        border: 1.5px solid var(--border-dark);
+        border-radius: 12px;
+        padding: 11px 13px;
+        font-size: 0.95rem;
+        font-family: inherit;
+      }
+
+      .scout-input::placeholder,
+      .scout-textarea::placeholder {
+        color: rgba(243, 234, 228, 0.65);
+      }
+
+      .scout-input:focus,
+      .scout-select:focus,
+      .scout-textarea:focus {
+        outline: none;
+        border-color: var(--accent-yellow);
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .menu-tile {
+        background: var(--surface-dark);
+        color: var(--text-white);
+        border: 1px solid var(--border-dark);
+        border-radius: 14px;
+        padding: 14px 6px;
+        min-height: 92px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .menu-tile-icon {
+        font-size: 1.35rem;
+        color: var(--accent-yellow);
+      }
+
+      .avatar-circle {
+        width: 96px;
+        height: 96px;
+        border-radius: 999px;
+        border: 3px solid var(--accent-yellow);
+        background: var(--border-dark);
+        color: var(--text-white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        font-weight: 800;
+        overflow: hidden;
+        margin: 0 auto 12px;
+      }
+
+      .avatar-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .badge-pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: var(--accent-green);
+        color: var(--text-white);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        background: var(--surface-dark);
+        border: 1px solid var(--border-dark);
+        border-radius: 16px;
+        padding: 10px;
+      }
+
+      table.admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface-dark);
+        color: var(--text-white);
+      }
+
+      table.admin-table th {
+        text-align: left;
+        padding: 10px;
+        font-size: 0.82rem;
+        color: var(--accent-yellow);
+        border-bottom: 1.5px solid var(--border-dark);
+        white-space: nowrap;
+      }
+
+      table.admin-table td {
+        padding: 10px;
+        font-size: 0.86rem;
+        color: var(--text-white);
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface-dark);
+        border-top: 2px solid var(--border-dark);
+        display: flex;
+        justify-content: center;
+        z-index: 30;
+      }
+
+      .bottom-nav-inner {
+        width: 100%;
+        max-width: 680px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .nav-item {
+        background: transparent;
+        border: none;
+        color: var(--text-soft);
+        padding: 10px 4px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+      }
+
+      .nav-item.active {
+        color: var(--accent-yellow);
+      }
+
+      .tabs-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border-dark);
+        background: var(--surface-dark);
+        color: var(--text-white);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn.active {
+        background: var(--accent-yellow);
+        color: var(--surface-dark);
+      }
+
+      .splash-wrap {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        animation: fadeIn 1.2s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .row-gap {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 84px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--surface-dark);
+        color: var(--accent-yellow);
+        border: 1px solid var(--accent-yellow);
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        z-index: 50;
+      }
+
+      @media (max-width: 520px) {
+        .menu-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script type="module">
+      import { createApp, ref, computed, onMounted } from "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js";
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+      import {
+        getAuth,
+        GoogleAuthProvider,
+        signInWithPopup,
+        signOut,
+        onAuthStateChanged
+      } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        collection,
+        getDoc,
+        setDoc,
+        updateDoc,
+        addDoc,
+        deleteDoc,
+        onSnapshot,
+        serverTimestamp
+      } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+      const DATABASE_ID = "ai-studio-android-pramukag-4f2b4539-856e-40ce-8201-21ae6717bbcb";
+      const LEVELS = ["Siaga", "Penggalang", "Penegak", "Pandega", "Pembina", "Pembina Pendamping"];
+
+      async function loadFirebaseConfig() {
+        const res = await fetch("/__/firebase/init.json");
+        if (!res.ok) {
+          throw new Error("Konfigurasi Firebase Hosting (/__/firebase/init.json) hanya tersedia setelah di-deploy ke Firebase Hosting.");
+        }
+        return await res.json();
+      }
+
+      createApp({
+        setup() {
+          const splashDone = ref(false);
+          const initError = ref("");
+          const loadingAuth = ref(true);
+          const currentUser = ref(null);
+          const profile = ref(null);
+          const screen = ref("profil");
+          const adminTab = ref("anggota");
+          const toastMsg = ref("");
+
+          const announcements = ref([]);
+          const materials = ref([]);
+          const activities = ref([]);
+          const managedAccounts = ref([]);
+          const slideIndex = ref(0);
+
+          const regForm = ref({
+            fullName: "",
+            school: "",
+            gudep: "",
+            userLevel: "Siaga",
+            phoneNumber: "",
+            photoBase64: ""
+          });
+
+          const newAccount = ref({
+            fullName: "",
+            school: "",
+            gudep: "",
+            userLevel: "Pembina",
+            email: ""
+          });
+          const showCreateAccountModal = ref(false);
+
+          const adminUnlocked = ref(false);
+          const adTimer = ref(0);
+          const showGateModal = ref(false);
+          const gateMode = ref("choose");
+
+          const newAnnouncement = ref({ badge: "Info", title: "", subtitle: "" });
+          const newMaterial = ref({ title: "", category: "Sandi", targetLevel: "Semua", content: "" });
+          const newActivity = ref({ title: "", dateLabel: "", location: "", targetLevel: "Semua", description: "" });
+          const websiteUrlInput = ref("https://gen-lang-client-0939662231.web.app");
+
+          let auth = null;
+          let db = null;
+          let unsubProfile = null;
+          let unsubSubcollections = [];
+
+          function notify(msg) {
+            toastMsg.value = msg;
+            setTimeout(() => {
+              if (toastMsg.value === msg) toastMsg.value = "";
+            }, 3500);
+          }
+
+          function clearListeners() {
+            if (unsubProfile) unsubProfile();
+            unsubProfile = null;
+            unsubSubcollections.forEach((u) => u());
+            unsubSubcollections = [];
+          }
+
+          const isPembina = computed(() => {
+            const lvl = profile.value?.userLevel || "";
+            return lvl === "Pembina" || lvl === "Pembina Pendamping";
+          });
+
+          const dynamicGreeting = computed(() => {
+            const name = profile.value?.fullName || "Pramuka";
+            return isPembina.value ? `Halo Kakak, ${name}!` : `Halo Adik, ${name}!`;
+          });
+
+          function attachSubcollections(uid) {
+            const cols = [
+              ["announcements", announcements],
+              ["materials", materials],
+              ["activities", activities],
+              ["managed_accounts", managedAccounts]
+            ];
+            cols.forEach(([name, targetRef]) => {
+              const colRef = collection(db, "users", uid, name);
+              const u = onSnapshot(colRef, (snap) => {
+                targetRef.value = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+              });
+              unsubSubcollections.push(u);
+            });
+          }
+
+          onMounted(async () => {
+            setTimeout(() => {
+              splashDone.value = true;
+            }, 1300);
+
+            try {
+              const config = await loadFirebaseConfig();
+              const app = initializeApp(config);
+              auth = getAuth(app);
+              db = getFirestore(app, DATABASE_ID);
+
+              onAuthStateChanged(auth, (user) => {
+                clearListeners();
+                currentUser.value = user;
+                loadingAuth.value = false;
+                if (!user) {
+                  profile.value = null;
+                  adminUnlocked.value = false;
+                  return;
+                }
+
+                const userRef = doc(db, "users", user.uid);
+                unsubProfile = onSnapshot(userRef, (snap) => {
+                  if (snap.exists()) {
+                    const data = snap.data();
+                    profile.value = data;
+                    adminUnlocked.value = Boolean(data.adminAccess);
+                    websiteUrlInput.value = data.websiteUrl || "https://gen-lang-client-0939662231.web.app";
+                    if (data.isRegistered && screen.value === "register") {
+                      screen.value = "home";
+                    }
+                  } else {
+                    profile.value = null;
+                  }
+                });
+                attachSubcollections(user.uid);
+              });
+            } catch (err) {
+              initError.value = err.message;
+              loadingAuth.value = false;
+            }
+          });
+
+          async function loginWithGoogle() {
+            try {
+              const provider = new GoogleAuthProvider();
+              await signInWithPopup(auth, provider);
+              screen.value = "profil";
+            } catch (err) {
+              notify("Gagal masuk dengan Google: " + err.message);
+            }
+          }
+
+          async function handleLogout() {
+            await signOut(auth);
+            notify("Berhasil logout. Data pendaftaran tetap tersimpan.");
+          }
+
+          async function submitRegistration() {
+            const uid = currentUser.value?.uid;
+            if (!uid) return;
+            if (regForm.value.fullName.trim().length < 2 || regForm.value.school.trim().length < 2 || !regForm.value.gudep.trim()) {
+              notify("Nama lengkap, asal sekolah, dan gugus depan wajib diisi.");
+              return;
+            }
+            const userRef = doc(db, "users", uid);
+            const snap = await getDoc(userRef);
+            const payload = {
+              userId: uid,
+              fullName: regForm.value.fullName.trim(),
+              school: regForm.value.school.trim(),
+              gudep: regForm.value.gudep.trim(),
+              userLevel: regForm.value.userLevel,
+              isRegistered: true,
+              adminAccess: snap.exists() ? Boolean(snap.data().adminAccess) : false,
+              adsRemoved: snap.exists() ? Boolean(snap.data().adsRemoved) : false,
+              updatedAt: serverTimestamp()
+            };
+            if (regForm.value.phoneNumber.trim()) payload.phoneNumber = regForm.value.phoneNumber.trim();
+            if (!snap.exists()) payload.createdAt = serverTimestamp();
+
+            await setDoc(userRef, payload, { merge: true });
+            screen.value = "home";
+            notify("Pendaftaran berhasil! Selamat datang di Pramuka Garuda.");
+          }
+
+          function openGate(mode = "choose") {
+            gateMode.value = mode;
+            showGateModal.value = true;
+            if (mode === "ad") startAdCountdown();
+          }
+
+          function startAdCountdown() {
+            gateMode.value = "ad";
+            adTimer.value = 5;
+            const iv = setInterval(() => {
+              adTimer.value--;
+              if (adTimer.value <= 0) clearInterval(iv);
+            }, 1000);
+          }
+
+          async function unlockViaAd() {
+            const uid = currentUser.value?.uid;
+            if (!uid || adTimer.value > 0) return;
+            await updateDoc(doc(db, "users", uid), { adminAccess: true, updatedAt: serverTimestamp() });
+            adminUnlocked.value = true;
+            showGateModal.value = false;
+            screen.value = "admin";
+            notify("Dashboard Admin terbuka!");
+          }
+
+          async function unlockViaPayment() {
+            const uid = currentUser.value?.uid;
+            if (!uid) return;
+            await updateDoc(doc(db, "users", uid), {
+              adminAccess: true,
+              adsRemoved: true,
+              updatedAt: serverTimestamp()
+            });
+            adminUnlocked.value = true;
+            showGateModal.value = false;
+            screen.value = "admin";
+            notify("Pembayaran berhasil! Admin terbuka & iklan dihapus.");
+          }
+
+          async function createPembinaAccount() {
+            const uid = currentUser.value?.uid;
+            if (!uid || !newAccount.value.fullName.trim()) return;
+            await addDoc(collection(db, "users", uid, "managed_accounts"), {
+              userId: uid,
+              fullName: newAccount.value.fullName.trim(),
+              school: newAccount.value.school.trim() || profile.value.school,
+              gudep: newAccount.value.gudep.trim() || profile.value.gudep,
+              userLevel: newAccount.value.userLevel,
+              email: newAccount.value.email.trim() || null,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            newAccount.value = { fullName: "", school: "", gudep: "", userLevel: "Pembina", email: "" };
+            showCreateAccountModal.value = false;
+            notify("Akun Pembina baru ditambahkan ke Firestore.");
+          }
+
+          async function addAnnouncement() {
+            const uid = currentUser.value?.uid;
+            if (!uid) return;
+            const title = newAnnouncement.value.title.trim();
+            const subtitle = newAnnouncement.value.subtitle.trim();
+            if (title.length < 2 || subtitle.length < 2) {
+              notify("Judul dan isi pengumuman minimal 2 karakter.");
+              return;
+            }
+            await addDoc(collection(db, "users", uid, "announcements"), {
+              userId: uid,
+              badge: newAnnouncement.value.badge.trim() || "Info",
+              title,
+              subtitle,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            newAnnouncement.value = { badge: "Info", title: "", subtitle: "" };
+            notify("Pengumuman slider ditambahkan.");
+          }
+
+          async function addMaterial() {
+            const uid = currentUser.value?.uid;
+            if (!uid) return;
+            const title = newMaterial.value.title.trim();
+            const content = newMaterial.value.content.trim();
+            if (title.length < 2 || content.length < 2) {
+              notify("Judul dan isi materi minimal 2 karakter.");
+              return;
+            }
+            await addDoc(collection(db, "users", uid, "materials"), {
+              userId: uid,
+              title,
+              category: newMaterial.value.category.trim() || "Umum",
+              targetLevel: newMaterial.value.targetLevel,
+              content,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            newMaterial.value = { title: "", category: "Sandi", targetLevel: "Semua", content: "" };
+            notify("Materi ditambahkan.");
+          }
+
+          async function addActivity() {
+            const uid = currentUser.value?.uid;
+            if (!uid) return;
+            const title = newActivity.value.title.trim();
+            if (title.length < 2) {
+              notify("Nama kegiatan minimal 2 karakter.");
+              return;
+            }
+            await addDoc(collection(db, "users", uid, "activities"), {
+              userId: uid,
+              title,
+              dateLabel: newActivity.value.dateLabel.trim().length >= 2 ? newActivity.value.dateLabel.trim() : "Segera",
+              location: newActivity.value.location.trim().length >= 2 ? newActivity.value.location.trim() : "Pangkalan",
+              targetLevel: newActivity.value.targetLevel,
+              description: newActivity.value.description.trim().length >= 2 ? newActivity.value.description.trim() : "Kegiatan Pramuka Garuda.",
+              joined: false,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp()
+            });
+            newActivity.value = { title: "", dateLabel: "", location: "", targetLevel: "Semua", description: "" };
+            notify("Kegiatan ditambahkan.");
+          }
+
+          async function removeDoc(colName, id) {
+            const uid = currentUser.value?.uid;
+            if (!uid) return;
+            await deleteDoc(doc(db, "users", uid, colName, id));
+            notify("Data dihapus.");
+          }
+
+          async function saveWebsiteUrl() {
+            const uid = currentUser.value?.uid;
+            const url = websiteUrlInput.value.trim();
+            if (!uid || (!url.startsWith("https://") && !url.startsWith("http://"))) {
+              notify("URL website harus diawali https:// atau http://");
+              return;
+            }
+            await updateDoc(doc(db, "users", uid), { websiteUrl: url, updatedAt: serverTimestamp() });
+            notify("Alamat link website diperbarui.");
+          }
+
+          function openAdminMenu() {
+            if (adminUnlocked.value) screen.value = "admin";
+            else openGate("choose");
+          }
+
+          return {
+            splashDone,
+            initError,
+            loadingAuth,
+            currentUser,
+            profile,
+            screen,
+            adminTab,
+            toastMsg,
+            announcements,
+            materials,
+            activities,
+            managedAccounts,
+            slideIndex,
+            regForm,
+            newAccount,
+            showCreateAccountModal,
+            adminUnlocked,
+            adTimer,
+            showGateModal,
+            gateMode,
+            newAnnouncement,
+            newMaterial,
+            newActivity,
+            websiteUrlInput,
+            LEVELS,
+            isPembina,
+            dynamicGreeting,
+            loginWithGoogle,
+            handleLogout,
+            submitRegistration,
+            openGate,
+            startAdCountdown,
+            unlockViaAd,
+            unlockViaPayment,
+            createPembinaAccount,
+            addAnnouncement,
+            addMaterial,
+            addActivity,
+            removeDoc,
+            saveWebsiteUrl,
+            openAdminMenu
+          };
+        },
+        template: `
+          <div>
+            <!-- 1. SPLASH SCREEN -->
+            <div v-if="!splashDone" class="splash-wrap">
+              <div class="dark-card" style="text-align:center; max-width:360px; width:100%;">
+                <div class="avatar-circle" style="background:#0B6E4F;">🦅</div>
+                <h1>Pramuka Garuda</h1>
+                <p class="muted-soft">Portal Digital Gugus Depan &amp; Pembinaan Pramuka</p>
+              </div>
+            </div>
+
+            <!-- ERROR KONFIGURASI LOKAL -->
+            <div v-else-if="initError" class="app-shell">
+              <header class="topbar"><h1 class="topbar-title">Pramuka Garuda</h1></header>
+              <div class="container">
+                <div class="dark-card">
+                  <h2>Menunggu Deploy Firebase Hosting</h2>
+                  <p class="muted-soft">{{ initError }}</p>
+                  <p class="muted-soft">Jalankan <code>firebase deploy --only hosting --project gen-lang-client-0939662231</code> untuk mengakses versi web secara live.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. LOGIN GOOGLE -->
+            <div v-else-if="!currentUser" class="app-shell">
+              <header class="topbar"><h1 class="topbar-title">Pramuka Garuda</h1></header>
+              <div class="container">
+                <div class="dark-card" style="text-align:center;">
+                  <div class="avatar-circle" style="background:#0B6E4F;">⚜️</div>
+                  <h2>Selamat Datang di Pramuka Garuda</h2>
+                  <p class="muted-soft">Masuk dengan akun Google Anda untuk menyinkronkan profil, materi, kegiatan, dan Dashboard Admin antara HP Android &amp; Web.</p>
+                  <button class="btn btn-green btn-full" @click="loginWithGoogle">Masuk dengan Google</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. PENDAFTARAN DIRI (HANYA 1 KALI) -->
+            <div v-else-if="!profile || !profile.isRegistered" class="app-shell">
+              <header class="topbar">
+                <div>
+                  <h1 class="topbar-title">Pramuka Garuda</h1>
+                  <div class="topbar-sub">Pendaftaran Diri Anggota (1 Kali)</div>
+                </div>
+              </header>
+              <div class="container">
+                <div class="dark-card">
+                  <h2>Lengkapi Data Anggota</h2>
+                  <p class="muted-soft">Halaman ini hanya tampil satu kali sebelum masuk ke Beranda Utama.</p>
+                  <div class="input-group">
+                    <label>Nama Lengkap *</label>
+                    <input v-model="regForm.fullName" class="scout-input" placeholder="Contoh: Budi Santoso" />
+                  </div>
+                  <div class="input-group">
+                    <label>Asal Sekolah / Pangkalan *</label>
+                    <input v-model="regForm.school" class="scout-input" placeholder="Contoh: SMA Negeri 1 Garuda" />
+                  </div>
+                  <div class="input-group">
+                    <label>Gugus Depan *</label>
+                    <input v-model="regForm.gudep" class="scout-input" placeholder="Contoh: 01.023" />
+                  </div>
+                  <div class="input-group">
+                    <label>Tingkatan *</label>
+                    <select v-model="regForm.userLevel" class="scout-select">
+                      <option v-for="lvl in LEVELS" :key="lvl" :value="lvl">{{ lvl }}</option>
+                    </select>
+                  </div>
+                  <div class="input-group">
+                    <label>Nomor HP (Opsional)</label>
+                    <input v-model="regForm.phoneNumber" class="scout-input" placeholder="0812xxxxxxxx" />
+                  </div>
+                  <button class="btn btn-green btn-full" @click="submitRegistration">Simpan &amp; Masuk Beranda</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. APLIKASI UTAMA (PEMBUKAAN KE-2+ LANGSUNG KE PROFIL) -->
+            <div v-else class="app-shell">
+              <header class="topbar">
+                <div>
+                  <h1 class="topbar-title">Pramuka Garuda</h1>
+                  <div class="topbar-sub">{{ dynamicGreeting }} • {{ profile.userLevel }}</div>
+                </div>
+                <button class="btn btn-yellow" style="min-height:38px; padding:6px 12px;" @click="screen = 'profil'">Profil</button>
+              </header>
+
+              <!-- HALAMAN PROFIL (URUTAN ATAS-BAWAH SESUAI SPESIFIKASI) -->
+              <main v-if="screen === 'profil'" class="container">
+                <div class="dark-card" style="text-align:center;">
+                  <div class="avatar-circle">
+                    <img v-if="profile.photoBase64" :src="'data:image/jpeg;base64,' + profile.photoBase64" alt="Foto Profil" />
+                    <span v-else>{{ (profile.fullName || 'PG').slice(0,2).toUpperCase() }}</span>
+                  </div>
+                  <h2>{{ dynamicGreeting }}</h2>
+                  <p class="accent-yellow" style="font-weight:700;">Tingkatan: {{ profile.userLevel }}</p>
+                  <p class="muted-soft">{{ profile.school }} • Gudep {{ profile.gudep }}</p>
+
+                  <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
+                    <button class="btn btn-green btn-full" @click="screen = 'home'">MASUK KE DASHBOARD</button>
+                    <button v-if="isPembina" class="btn btn-yellow btn-full" @click="showCreateAccountModal = true">BUAT AKUN BARU</button>
+                    <button class="btn btn-outline btn-full" @click="handleLogout">LOGOUT</button>
+                  </div>
+                </div>
+              </main>
+
+              <!-- BERANDA UTAMA -->
+              <main v-else-if="screen === 'home'" class="container">
+                <!-- Slider Pengumuman -->
+                <div class="dark-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="badge-pill">{{ (announcements[slideIndex]?.badge) || 'Pengumuman' }}</span>
+                    <span class="accent-yellow" style="font-size:0.8rem;">{{ announcements.length ? (slideIndex + 1) + '/' + announcements.length : '1/1' }}</span>
+                  </div>
+                  <h3>{{ announcements[slideIndex]?.title || 'Pengumuman Pramuka Garuda' }}</h3>
+                  <p class="muted-soft">{{ announcements[slideIndex]?.subtitle || 'Kelola pengumuman dari Dashboard Admin.' }}</p>
+                  <div v-if="announcements.length > 1" class="row-gap">
+                    <button class="btn btn-outline" style="min-height:36px;" @click="slideIndex = (slideIndex - 1 + announcements.length) % announcements.length">‹ Sebelumnya</button>
+                    <button class="btn btn-outline" style="min-height:36px;" @click="slideIndex = (slideIndex + 1) % announcements.length">Berikutnya ›</button>
+                  </div>
+                </div>
+
+                <!-- Grid Icon Menu 2x4 -->
+                <div class="menu-grid">
+                  <button class="menu-tile" @click="screen = 'tingkatan'"><span class="menu-tile-icon">🎖️</span><span>Tingkatan Pramuka</span></button>
+                  <button class="menu-tile" @click="screen = 'kegiatan'"><span class="menu-tile-icon">⛺</span><span>Kegiatan Pramuka</span></button>
+                  <button class="menu-tile" @click="screen = 'materi'"><span class="menu-tile-icon">📘</span><span>Materi Pramuka</span></button>
+                  <button class="menu-tile" @click="screen = 'bantuan'"><span class="menu-tile-icon">🆘</span><span>Pusat Bantuan</span></button>
+                  <button class="menu-tile" @click="screen = 'profil'"><span class="menu-tile-icon">⚙️</span><span>Profil &amp; Pengaturan</span></button>
+                  <button class="menu-tile" @click="screen = 'cari'"><span class="menu-tile-icon">🔍</span><span>Cari Cepat</span></button>
+                  <button class="menu-tile" @click="screen = 'tools'"><span class="menu-tile-icon">🧭</span><span>Tools</span></button>
+                  <button class="menu-tile" @click="openAdminMenu">
+                    <span class="menu-tile-icon">{{ adminUnlocked ? '🔓' : '🔒' }}</span>
+                    <span>Buka Dashboard Admin</span>
+                  </button>
+                </div>
+
+                <!-- Banner Monetisasi -->
+                <div v-if="!profile.adsRemoved" class="dark-card">
+                  <h3>Buka Dashboard Admin</h3>
+                  <p class="muted-soft">Pilih Nonton Iklan untuk membuka Dashboard Admin, atau Bayar untuk membuka Admin + Hapus Iklan.</p>
+                  <div class="row-gap">
+                    <button v-if="!adminUnlocked" class="btn btn-green" style="flex:1;" @click="openGate('ad')">Nonton Iklan</button>
+                    <button v-else class="btn btn-green" style="flex:1;" @click="screen = 'admin'">Buka Admin</button>
+                    <button class="btn btn-yellow" style="flex:1;" @click="openGate('pay')">Bayar • Hapus Iklan</button>
+                  </div>
+                </div>
+
+                <!-- Link Akses Web & Deep Link Android -->
+                <div class="dark-card">
+                  <h3>Akses Website &amp; Aplikasi Android</h3>
+                  <p class="muted-soft">Website: <strong>{{ profile.websiteUrl || 'https://gen-lang-client-0939662231.web.app' }}</strong></p>
+                  <p class="muted-soft">Deep Link HP Android: <strong>pramukagaruda://app/home</strong></p>
+                  <a class="btn btn-green" href="pramukagaruda://app/home">Buka di Aplikasi Android</a>
+                </div>
+              </main>
+
+              <!-- MATERI -->
+              <main v-else-if="screen === 'materi'" class="container">
+                <div class="dark-card" v-for="m in materials" :key="m.id">
+                  <span class="badge-pill">{{ m.targetLevel }} • {{ m.category }}</span>
+                  <h3 style="margin-top:8px;">{{ m.title }}</h3>
+                  <p class="muted-soft">{{ m.content }}</p>
+                </div>
+              </main>
+
+              <!-- KEGIATAN -->
+              <main v-else-if="screen === 'kegiatan'" class="container">
+                <div class="dark-card" v-for="a in activities" :key="a.id">
+                  <span class="badge-pill">{{ a.targetLevel }}</span>
+                  <h3 style="margin-top:8px;">{{ a.title }}</h3>
+                  <p class="accent-yellow">{{ a.dateLabel }} • {{ a.location }}</p>
+                  <p class="muted-soft">{{ a.description }}</p>
+                </div>
+              </main>
+
+              <!-- SUB-MENU LAINNYA -->
+              <main v-else-if="screen === 'tingkatan' || screen === 'bantuan' || screen === 'cari' || screen === 'tools'" class="container">
+                <div class="dark-card">
+                  <h2>{{ screen.toUpperCase() }} PRAMUKA</h2>
+                  <p class="muted-soft">Tingkatan Anda saat ini: <strong>{{ profile.userLevel }}</strong> ({{ profile.school }} - Gudep {{ profile.gudep }}).</p>
+                  <button class="btn btn-yellow" @click="screen = 'home'">Kembali ke Beranda</button>
+                </div>
+              </main>
+
+              <!-- DASHBOARD ADMIN (TERKUNCI DEFAULT adminAccess = false) -->
+              <main v-else-if="screen === 'admin'" class="container">
+                <div v-if="!adminUnlocked" class="dark-card">
+                  <h2>Dashboard Admin Terkunci</h2>
+                  <p class="muted-soft">Status adminAccess = false. Silakan Nonton Iklan atau Bayar terlebih dahulu.</p>
+                  <button class="btn btn-green" @click="openGate('choose')">Buka Akses Admin</button>
+                </div>
+
+                <div v-else style="display:flex; flex-direction:column; gap:14px;">
+                  <div class="tabs-row">
+                    <button class="tab-btn" :class="{active: adminTab==='anggota'}" @click="adminTab='anggota'">Kelola Anggota</button>
+                    <button class="tab-btn" :class="{active: adminTab==='konten'}" @click="adminTab='konten'">Materi &amp; Kegiatan</button>
+                    <button class="tab-btn" :class="{active: adminTab==='pengumuman'}" @click="adminTab='pengumuman'">Pengumuman</button>
+                    <button class="tab-btn" :class="{active: adminTab==='akses'}" @click="adminTab='akses'">Pengaturan Akses</button>
+                  </div>
+
+                  <!-- TAB ANGGOTA -->
+                  <div v-if="adminTab === 'anggota'" class="table-wrap">
+                    <table class="admin-table">
+                      <thead><tr><th>Nama</th><th>Tingkatan</th><th>Gudep / Sekolah</th><th>Aksi</th></tr></thead>
+                      <tbody>
+                        <tr><td>{{ profile.fullName }} (Anda)</td><td>{{ profile.userLevel }}</td><td>{{ profile.gudep }} • {{ profile.school }}</td><td>Aktif</td></tr>
+                        <tr v-for="acc in managedAccounts" :key="acc.id">
+                          <td>{{ acc.fullName }}</td><td>{{ acc.userLevel }}</td><td>{{ acc.gudep }} • {{ acc.school }}</td>
+                          <td><button class="btn btn-outline" style="min-height:32px; padding:4px 8px;" @click="removeDoc('managed_accounts', acc.id)">Hapus</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- TAB MATERI & KEGIATAN -->
+                  <div v-if="adminTab === 'konten'" style="display:flex; flex-direction:column; gap:12px;">
+                    <div class="dark-card">
+                      <h3>Tambah Materi</h3>
+                      <div class="input-group"><label>Judul</label><input v-model="newMaterial.title" class="scout-input" /></div>
+                      <div class="input-group"><label>Isi Materi</label><textarea v-model="newMaterial.content" class="scout-textarea"></textarea></div>
+                      <button class="btn btn-green" @click="addMaterial">Simpan Materi</button>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="admin-table">
+                        <thead><tr><th>Judul Materi</th><th>Kategori</th><th>Sasaran</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                          <tr v-for="m in materials" :key="m.id">
+                            <td>{{ m.title }}</td><td>{{ m.category }}</td><td>{{ m.targetLevel }}</td>
+                            <td><button class="btn btn-outline" style="min-height:32px; padding:4px 8px;" @click="removeDoc('materials', m.id)">Hapus</button></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="dark-card">
+                      <h3>Tambah Kegiatan</h3>
+                      <div class="input-group"><label>Nama Kegiatan</label><input v-model="newActivity.title" class="scout-input" /></div>
+                      <div class="input-group"><label>Jadwal &amp; Lokasi</label><input v-model="newActivity.dateLabel" class="scout-input" placeholder="Sabtu, 08.00 WIB" /></div>
+                      <button class="btn btn-green" @click="addActivity">Simpan Kegiatan</button>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="admin-table">
+                        <thead><tr><th>Kegiatan</th><th>Jadwal</th><th>Lokasi</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                          <tr v-for="a in activities" :key="a.id">
+                            <td>{{ a.title }}</td><td>{{ a.dateLabel }}</td><td>{{ a.location }}</td>
+                            <td><button class="btn btn-outline" style="min-height:32px; padding:4px 8px;" @click="removeDoc('activities', a.id)">Hapus</button></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- TAB PENGUMUMAN -->
+                  <div v-if="adminTab === 'pengumuman'" style="display:flex; flex-direction:column; gap:12px;">
+                    <div class="dark-card">
+                      <h3>Kirim Pengumuman Slider</h3>
+                      <div class="input-group"><label>Judul</label><input v-model="newAnnouncement.title" class="scout-input" /></div>
+                      <div class="input-group"><label>Isi Singkat</label><input v-model="newAnnouncement.subtitle" class="scout-input" /></div>
+                      <button class="btn btn-green" @click="addAnnouncement">Kirim Pengumuman</button>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="admin-table">
+                        <thead><tr><th>Badge</th><th>Judul</th><th>Isi</th><th>Aksi</th></tr></thead>
+                        <tbody>
+                          <tr v-for="an in announcements" :key="an.id">
+                            <td>{{ an.badge }}</td><td>{{ an.title }}</td><td>{{ an.subtitle }}</td>
+                            <td><button class="btn btn-outline" style="min-height:32px; padding:4px 8px;" @click="removeDoc('announcements', an.id)">Hapus</button></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- TAB AKSES -->
+                  <div v-if="adminTab === 'akses'" style="display:flex; flex-direction:column; gap:12px;">
+                    <div class="table-wrap">
+                      <table class="admin-table">
+                        <thead><tr><th>Parameter</th><th>Status</th></tr></thead>
+                        <tbody>
+                          <tr><td>isRegistered</td><td>{{ profile.isRegistered }}</td></tr>
+                          <tr><td>userLevel</td><td>{{ profile.userLevel }}</td></tr>
+                          <tr><td>adminAccess</td><td>{{ adminUnlocked }}</td></tr>
+                          <tr><td>adsRemoved</td><td>{{ profile.adsRemoved }}</td></tr>
+                          <tr><td>websiteUrl</td><td>{{ profile.websiteUrl || 'https://gen-lang-client-0939662231.web.app' }}</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="dark-card">
+                      <h3>Pengaturan Alamat Link Website</h3>
+                      <div class="input-group">
+                        <label>URL Website</label>
+                        <input v-model="websiteUrlInput" class="scout-input" />
+                      </div>
+                      <button class="btn btn-green" @click="saveWebsiteUrl">Simpan Link Website</button>
+                    </div>
+                  </div>
+                </div>
+              </main>
+
+              <!-- BOTTOM NAV -->
+              <nav class="bottom-nav">
+                <div class="bottom-nav-inner">
+                  <button class="nav-item" :class="{active: screen==='home'}" @click="screen='home'">🏠<span>Beranda</span></button>
+                  <button class="nav-item" :class="{active: screen==='materi'}" @click="screen='materi'">📘<span>Materi</span></button>
+                  <button class="nav-item" :class="{active: screen==='kegiatan'}" @click="screen='kegiatan'">⛺<span>Kegiatan</span></button>
+                  <button class="nav-item" :class="{active: screen==='profil'}" @click="screen='profil'">👤<span>Profil</span></button>
+                </div>
+              </nav>
+            </div>
+
+            <!-- MODAL GATE ADMIN -->
+            <div v-if="showGateModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:16px; z-index:40;">
+              <div class="dark-card" style="max-width:420px; width:100%;">
+                <h3>Dashboard Admin Terkunci</h3>
+                <div v-if="gateMode==='choose'" style="display:flex; flex-direction:column; gap:10px;">
+                  <button class="btn btn-green" @click="startAdCountdown">Nonton Iklan (5 detik)</button>
+                  <button class="btn btn-yellow" @click="unlockViaPayment">Bayar • Buka Admin + Hapus Iklan</button>
+                </div>
+                <div v-else-if="gateMode==='ad'">
+                  <p class="muted-soft">{{ adTimer > 0 ? 'Menonton iklan... (' + adTimer + ' detik)' : 'Iklan selesai!' }}</p>
+                  <button class="btn btn-green btn-full" :disabled="adTimer > 0" @click="unlockViaAd">Buka Dashboard Admin</button>
+                </div>
+                <div v-else>
+                  <p class="muted-soft">Paket Pembina Pro membuka Admin &amp; menghapus iklan permanen.</p>
+                  <button class="btn btn-yellow btn-full" @click="unlockViaPayment">Konfirmasi Bayar &amp; Buka</button>
+                </div>
+                <button class="btn btn-outline btn-full" style="margin-top:10px;" @click="showGateModal = false">Tutup</button>
+              </div>
+            </div>
+
+            <!-- MODAL BUAT AKUN PEMBINA -->
+            <div v-if="showCreateAccountModal" style="position:fixed; inset:0; background:rgba(0,0,0,0.6); display:flex; align-items:center; justify-content:center; padding:16px; z-index:40;">
+              <div class="dark-card" style="max-width:420px; width:100%;">
+                <h3>Buat Akun Pembina Baru</h3>
+                <div class="input-group"><label>Nama Lengkap</label><input v-model="newAccount.fullName" class="scout-input" /></div>
+                <div class="input-group"><label>Tingkatan</label>
+                  <select v-model="newAccount.userLevel" class="scout-select">
+                    <option value="Pembina">Pembina</option>
+                    <option value="Pembina Pendamping">Pembina Pendamping</option>
+                  </select>
+                </div>
+                <div class="input-group"><label>Email</label><input v-model="newAccount.email" class="scout-input" /></div>
+                <button class="btn btn-green btn-full" @click="createPembinaAccount">Simpan ke Firestore</button>
+                <button class="btn btn-outline btn-full" style="margin-top:8px;" @click="showCreateAccountModal = false">Batal</button>
+              </div>
+            </div>
+
+            <div v-if="toastMsg" class="toast">{{ toastMsg }}</div>
+          </div>
+        `
+      }).mount("#app");
+    </script>
+  </body>
+</html>

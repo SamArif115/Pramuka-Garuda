@@ -1,0 +1,6 @@
+{
+  "name": "Pramuka Garuda",
+  "description": "Aplikasi mobile-first Pramuka Garuda untuk pembinaan anggota, materi, kegiatan, dan dashboard admin dengan Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

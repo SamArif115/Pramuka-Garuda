@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="scout_light_brown">#FFD8C4B6</color>
+    <color name="scout_dark_brown">#FF4E342E</color>
+    <color name="scout_green">#FF0B6E4F</color>
+    <color name="scout_yellow">#FFF4D35E</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

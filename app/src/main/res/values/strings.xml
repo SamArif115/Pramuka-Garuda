@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Pramuka Garuda</string>
+
+    <!--
+        CATATAN ADMOB TEST ID (MODE PENGUJIAN RESMI GOOGLE):
+        Ganti nilai di bawah ini dengan AdMob App ID & Rewarded Ad Unit ID produksi
+        dari akun AdMob Anda sebelum membuild APK rilis untuk pengguna umum.
+    -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="admob_rewarded_ad_unit_id">ca-app-pub-3940256099942544/5211325491</string>
+</resources>

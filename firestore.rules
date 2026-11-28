@@ -1,0 +1,232 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserLevel(level) {
+      return level in ['Siaga', 'Penggalang', 'Penegak', 'Pandega', 'Pembina', 'Pembina Pendamping'];
+    }
+
+    function isValidTargetLevel(level) {
+      return level in ['Semua', 'Siaga', 'Penggalang', 'Penegak', 'Pandega', 'Pembina', 'Pembina Pendamping'];
+    }
+
+    function isValidTimestamps(data) {
+      return data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+             data.school is string && data.school.size() >= 2 && data.school.size() <= 100 &&
+             data.gudep is string && data.gudep.size() >= 1 && data.gudep.size() <= 60 &&
+             isValidUserLevel(data.userLevel) &&
+             (!('phoneNumber' in data) || data.phoneNumber == null || (data.phoneNumber is string && data.phoneNumber.size() <= 30)) &&
+             (!('photoBase64' in data) || data.photoBase64 == null || (data.photoBase64 is string && data.photoBase64.size() <= 200000)) &&
+             (!('websiteUrl' in data) || data.websiteUrl == null || (data.websiteUrl is string && data.websiteUrl.size() <= 300)) &&
+             data.isRegistered is bool &&
+             data.adminAccess is bool &&
+             (!('adminAccessExpireDate' in data) || data.adminAccessExpireDate == null || data.adminAccessExpireDate is timestamp) &&
+             data.adsRemoved is bool &&
+             isValidTimestamps(data);
+    }
+
+    function isValidManagedAccount(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+             data.school is string && data.school.size() >= 2 && data.school.size() <= 100 &&
+             data.gudep is string && data.gudep.size() >= 1 && data.gudep.size() <= 60 &&
+             isValidUserLevel(data.userLevel) &&
+             (!('phoneNumber' in data) || data.phoneNumber == null || (data.phoneNumber is string && data.phoneNumber.size() <= 30)) &&
+             (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 100)) &&
+             isValidTimestamps(data);
+    }
+
+    function isValidAnnouncement(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+             data.subtitle is string && data.subtitle.size() >= 2 && data.subtitle.size() <= 240 &&
+             data.badge is string && data.badge.size() >= 1 && data.badge.size() <= 32 &&
+             isValidTimestamps(data);
+    }
+
+    function isValidMaterial(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+             data.category is string && data.category.size() >= 2 && data.category.size() <= 60 &&
+             isValidTargetLevel(data.targetLevel) &&
+             data.content is string && data.content.size() >= 2 && data.content.size() <= 3000 &&
+             isValidTimestamps(data);
+    }
+
+    function isValidActivity(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 2 && data.title.size() <= 120 &&
+             data.dateLabel is string && data.dateLabel.size() >= 2 && data.dateLabel.size() <= 60 &&
+             data.location is string && data.location.size() >= 2 && data.location.size() <= 120 &&
+             isValidTargetLevel(data.targetLevel) &&
+             data.description is string && data.description.size() >= 2 && data.description.size() <= 2000 &&
+             data.joined is bool &&
+             isValidTimestamps(data);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'fullName', 'school', 'gudep', 'userLevel',
+                         'isRegistered', 'adminAccess', 'adsRemoved', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'fullName', 'school', 'gudep', 'userLevel',
+                         'phoneNumber', 'photoBase64', 'websiteUrl', 'isRegistered', 'adminAccess',
+                         'adminAccessExpireDate', 'adsRemoved', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (existing().isRegistered == false || incoming().isRegistered == true) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'fullName', 'school', 'gudep', 'userLevel', 'phoneNumber',
+                         'photoBase64', 'websiteUrl', 'isRegistered', 'adminAccess',
+                         'adminAccessExpireDate', 'adsRemoved', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /managed_accounts/{accountId} {
+        allow get: if isOwner(userId) && isValidId(accountId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(accountId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'fullName', 'school', 'gudep', 'userLevel',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'fullName', 'school', 'gudep', 'userLevel',
+                           'phoneNumber', 'email', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidManagedAccount(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(accountId) &&
+                         isValidManagedAccount(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'fullName', 'school', 'gudep', 'userLevel', 'phoneNumber',
+                           'email', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(accountId);
+      }
+
+      match /announcements/{announcementId} {
+        allow get: if isOwner(userId) && isValidId(announcementId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(announcementId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'subtitle', 'badge', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'subtitle', 'badge', 'createdAt', 'updatedAt']) &&
+                         isValidAnnouncement(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(announcementId) &&
+                         isValidAnnouncement(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'subtitle', 'badge', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(announcementId);
+      }
+
+      match /materials/{materialId} {
+        allow get: if isOwner(userId) && isValidId(materialId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(materialId) &&
+                         incoming().keys().hasAll(['userId', 'title', 'category', 'targetLevel', 'content', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'title', 'category', 'targetLevel', 'content', 'createdAt', 'updatedAt']) &&
+                         isValidMaterial(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(materialId) &&
+                         isValidMaterial(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'category', 'targetLevel', 'content', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(materialId);
+      }
+
+      match /activities/{activityId} {
+        allow get: if isOwner(userId) && isValidId(activityId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(activityId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'dateLabel', 'location', 'targetLevel',
+                           'description', 'joined', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'dateLabel', 'location', 'targetLevel',
+                           'description', 'joined', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidActivity(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(activityId) &&
+                         isValidActivity(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'dateLabel', 'location', 'targetLevel',
+                           'description', 'joined', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(activityId);
+      }
+    }
+  }
+}
